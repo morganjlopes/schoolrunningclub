@@ -1,0 +1,31 @@
+
+<%= simple_form_for([:organizers, @club]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.input :name %>
+
+    <%= f.label :description %>
+    <%= f.input :description, as: :hidden %>
+    <trix-editor input="club_description"></trix-editor>
+
+    <%= f.label :rules %>
+    <%= f.input :rules, as: :hidden %>
+    <trix-editor input="club_rules"></trix-editor>
+
+    <%= f.input :default_lap_distance_in_meters %>
+
+    <% unless @club.new_record? %>
+      <%= f.input :slug %>
+    <% end %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+    <% if @club.persisted? %>
+      <%= link_to "Cancel", [:organizers, @club], class: "btn btn-default" %>
+      <%= link_to "Delete", [:organizers, @club], method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+    <% end %>
+  </div>
+<% end %>

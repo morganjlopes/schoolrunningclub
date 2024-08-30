@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ahoy_visit: one
+  name: MyString
+  description: MyText
+  rules: MyText
+  default_lap_distance_in_meters: 1
+  slug: MyString
+  uuid: 
+
+two:
+  ahoy_visit: two
+  name: MyString
+  description: MyText
+  rules: MyText
+  default_lap_distance_in_meters: 1
+  slug: MyString
+  uuid: 

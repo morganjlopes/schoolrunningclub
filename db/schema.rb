@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_30_004313) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_30_005718) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -57,6 +57,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_004313) do
     t.index ["visitor_token", "started_at"], name: "index_ahoy_visits_on_visitor_token_and_started_at"
   end
 
+  create_table "clubs", force: :cascade do |t|
+    t.bigint "ahoy_visit_id"
+    t.string "name"
+    t.text "description"
+    t.text "rules"
+    t.integer "default_lap_distance_in_meters"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ahoy_visit_id"], name: "index_clubs_on_ahoy_visit_id"
+  end
+
   create_table "friendly_id_slugs", force: :cascade do |t|
     t.string "slug", null: false
     t.integer "sluggable_id", null: false
@@ -79,4 +92,5 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_004313) do
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
 
+  add_foreign_key "clubs", "ahoy_visits"
 end

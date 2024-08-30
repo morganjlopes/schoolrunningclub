@@ -1,0 +1,19 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% clubs.each do |club| %>
+      <tr>
+        <td>
+          <%= club.name %>
+        </td>
+        <td>
+          <%= link_to "Edit", edit_organizers_club_path(club) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
