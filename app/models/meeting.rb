@@ -10,14 +10,14 @@ class Meeting < ApplicationRecord
 
   validates :start_at,               presence: true
   validates :lap_distance_in_meters, presence: true
-  validate  :_unique_date
+  validate  :_unique_date, if: :start_at
 
   def name
     start_at.strftime("%A, %B %e, %Y")
   end
 
   def start_date
-    start_at.to_date
+    start_at&.to_date
   end
 
   private

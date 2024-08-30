@@ -10,10 +10,12 @@ class Organizers::MeetingsController < ApplicationController
   end
 
   def new
-    @meeting = @club.meetings.new
+    @meeting    = @club.meetings.new
+    @page_title = "New Meeting"
   end
 
   def edit
+    @page_title = "Edit Meeting : #{ @meeting.name }"
   end
 
   def create

@@ -1,4 +1,30 @@
-<%= render @club %>
+<div id="<%= dom_id @club %>">
+  <p>
+    <strong>Description:</strong>
+    <%== @club.description %>
+  </p>
+
+  <p>
+    <strong>Rules:</strong>
+    <%== @club.rules %>
+  </p>
+
+  <p>
+    <strong>Default lap distance in meters:</strong>
+    <%= @club.default_lap_distance_in_meters %>
+  </p>
+
+  <p>
+    <strong>Slug:</strong>
+    <%= @club.slug %>
+  </p>
+
+  <p>
+    <strong>Uuid:</strong>
+    <%= @club.uuid %>
+  </p>
+
+</div>
 
 <%= link_to 'New Meeting', new_organizers_club_meeting_path(@club), class: 'btn btn-primary' %>
 <%= link_to 'Sign Up', new_club_student_path(@club), target: :_blank, class: 'btn btn-primary' %>

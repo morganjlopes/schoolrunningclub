@@ -1,6 +1,7 @@
 <table class='table'>
   <thead>
     <tr>
+      <th>Name</th>
       <th></th>
     </tr>
   </thead>
@@ -8,10 +9,11 @@
     <% @meetings.each do |meeting| %>
       <tr>
         <td>
-          <%= meeting.name %>
+          <%= link_to meeting.name, organizers_club_meeting_path(meeting.club, meeting), class: 'text-dark' %>
         </td>
-        <td>
-          <%= link_to "Edit", edit_organizers_club_meeting_path(@club, meeting) %>
+        <td class='text-end'>
+          <%= link_to "Edit", edit_organizers_club_meeting_path(@club, meeting), class: 'btn btn-link' %>
+          <%= link_to 'View', organizers_club_meeting_path(meeting.club, meeting), class: 'btn btn-outline-primary' %>
         </td>
       </tr>
     <% end %>

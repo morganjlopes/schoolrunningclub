@@ -1,22 +1,23 @@
 class Organizers::StudentsController < ApplicationController
+  before_action :set_club
   before_action :set_student, only: %i[ show edit update destroy ]
 
   def index
-    @students = Student.all
+    @students = @club.students.all
   end
 
   def show
   end
 
   def new
-    @student = Student.new
+    @student = @club.students.new
   end
 
   def edit
   end
 
   def create
-    @student = Student.new(student_params)
+    @student = @club.students.new(student_params)
 
     respond_to do |format|
       if @student.save

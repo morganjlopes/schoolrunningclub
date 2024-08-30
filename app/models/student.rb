@@ -24,6 +24,10 @@ class Student < ApplicationRecord
 
   before_create :_user_information
 
+  def name
+    "#{first_name} #{last_name}"
+  end
+
   def name_and_grade
     "#{first_name} #{last_name} #{grade}"
   end

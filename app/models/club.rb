@@ -6,8 +6,8 @@ class Club < ApplicationRecord
 
   has_paper_trail
 
-  has_many :meetings, dependent: :destroy
-  has_many :students, dependent: :destroy
+  has_many :meetings, -> { order(start_at: :desc) }, dependent: :destroy
+  has_many :students, -> { order(first_name: :asc) }, dependent: :destroy
 
   validates :name, presence: true
 end

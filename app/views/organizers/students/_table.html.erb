@@ -1,0 +1,26 @@
+<div id="students">
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class='text-center'>Grade</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.each do |student| %>
+        <tr>
+          <td>
+            <%= student.name %>
+          </td>
+          <td class='text-center'>
+            <%= student.grade %>
+          </td>
+          <td class='text-end'>
+            <%= link_to "Edit", edit_organizers_club_student_path(@club, student), class: 'btn btn-link' %>
+            <%= link_to 'View', organizers_club_student_path(@club, student), class: 'btn btn-outline-primary' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
