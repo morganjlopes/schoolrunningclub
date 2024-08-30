@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_30_014846) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_30_015323) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -94,6 +94,23 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_014846) do
     t.index ["club_id"], name: "index_meetings_on_club_id"
   end
 
+  create_table "students", force: :cascade do |t|
+    t.bigint "club_id", null: false
+    t.bigint "user_id"
+    t.bigint "ahoy_visit_id"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "grade"
+    t.integer "total_distance_in_meters"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ahoy_visit_id"], name: "index_students_on_ahoy_visit_id"
+    t.index ["club_id"], name: "index_students_on_club_id"
+    t.index ["user_id"], name: "index_students_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -132,5 +149,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_014846) do
   add_foreign_key "clubs", "ahoy_visits"
   add_foreign_key "meetings", "ahoy_visits"
   add_foreign_key "meetings", "clubs"
+  add_foreign_key "students", "ahoy_visits"
+  add_foreign_key "students", "clubs"
+  add_foreign_key "students", "users"
   add_foreign_key "users", "ahoy_visits"
 end

@@ -1,8 +1,19 @@
 Rails.application.routes.draw do
   
+  scope module: 'public' do
+    resources :clubs, only: [:show] do
+      resources :students, only: [:new, :create] do
+        member do
+          get :confirmation
+        end
+      end
+    end
+  end
+
   namespace :organizers do
     resources :clubs do
       resources :meetings
+      resources :students
     end
   end
   

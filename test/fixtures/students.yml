@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ahoy_visit: one
+  user: one
+  club: one
+  first_name: MyString
+  last_name: MyString
+  grade: MyString
+  total_distance_in_meters: 1
+  slug: MyString
+  uuid: 
+
+two:
+  ahoy_visit: two
+  user: two
+  club: two
+  first_name: MyString
+  last_name: MyString
+  grade: MyString
+  total_distance_in_meters: 1
+  slug: MyString
+  uuid: 
