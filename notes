@@ -1,0 +1,72 @@
+
+has_paper_trail
+
+rails new runningclub --database=postgresql
+
+Group
+Meetings
+Students
+
+MeetingStudents
+
+/kainalu-elementary-2024
+/kainalu-elementary-2024/students/new
+- parent / user
+- student
+
+
+friendly_id
+simpleform
+paper_trail
+devise
+trix
+
+
+Club
+  name
+  description:text
+  rules:text
+  default_lap_distance_in_meters:integer
+
+Meetings
+  club:references
+  date:date
+  lap_distance_in_meters:integer
+
+Students
+  user:references
+  club:references
+  first_name
+  last_name
+  grade
+  total_distance_in_meters:integer
+
+StudentMilestone
+  student:references
+  milestone:references
+  meeting:references
+  date:date
+
+User
+  first_name
+  last_name
+  email
+  phone
+  is_volunteer:boolean
+
+MeetingStudent
+  meeting:references
+  student:references
+  checkin_at:datetime
+  checkout_at:datetime
+  laps_count:integer
+  distance_in_meters:integer
+
+UserStudent
+  user:references
+  student:references
+
+Milestone
+  name
+  distance_in_meters:integer
+

@@ -68,6 +68,10 @@ GEM
       tzinfo (~> 2.0)
     addressable (2.8.7)
       public_suffix (>= 2.0.2, < 7.0)
+    ahoy_matey (5.1.0)
+      activesupport (>= 6.1)
+      device_detector (>= 1)
+      safely_block (>= 0.4)
     base64 (0.2.0)
     bindex (0.8.1)
     bootsnap (1.18.4)
@@ -88,6 +92,7 @@ GEM
     debug (1.9.2)
       irb (~> 1.10)
       reline (>= 0.3.8)
+    device_detector (1.1.2)
     erubi (1.13.0)
     friendly_id (5.4.2)
       activerecord (>= 4.0.0)
@@ -133,6 +138,9 @@ GEM
     nio4r (2.7.3)
     nokogiri (1.16.7-arm64-darwin)
       racc (~> 1.4)
+    paper_trail (15.1.0)
+      activerecord (>= 6.1)
+      request_store (~> 1.4)
     pg (1.5.7)
     psych (5.1.2)
       stringio
@@ -178,9 +186,12 @@ GEM
     regexp_parser (2.9.2)
     reline (0.5.9)
       io-console (~> 0.5)
+    request_store (1.7.0)
+      rack (>= 1.4)
     rexml (3.3.6)
       strscan
     rubyzip (2.3.2)
+    safely_block (0.4.0)
     selenium-webdriver (4.24.0)
       base64 (~> 0.2)
       logger (~> 1.4)
@@ -226,12 +237,14 @@ PLATFORMS
   arm64-darwin-21
 
 DEPENDENCIES
+  ahoy_matey
   bootsnap
   capybara
   debug
   friendly_id (~> 5.4.0)
   importmap-rails
   jbuilder
+  paper_trail
   pg (~> 1.1)
   puma (~> 5.0)
   rails (~> 7.0.8, >= 7.0.8.4)
