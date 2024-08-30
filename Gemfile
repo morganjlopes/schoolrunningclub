@@ -19,6 +19,7 @@ gem "ahoy_matey"
 gem 'pagy', '~> 6.0'
 gem "sassc-rails"
 gem 'flatpickr'
+gem 'devise'
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"

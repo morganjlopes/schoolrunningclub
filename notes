@@ -34,12 +34,27 @@ Club
   slug
   uuid:uuid
 
+rails g scaffold Meeting ahoy_visit:references club:references date:date lap_distance_in_meters:integer slug uuid:uuid
+
 Meetings
+  ahoy_visit:references
   club:references
   date:date
   lap_distance_in_meters:integer
+  slug
+  uuid:uuid
+
+User
+  first_name
+  last_name
+  email
+  phone
+  is_volunteer:boolean
+
+# rails g scaffold Student ahoy_visit:references user:references club:references first_name last_name grade total_distance_in_meters:integer
 
 Students
+  ahoy_visit:references
   user:references
   club:references
   first_name
@@ -52,13 +67,6 @@ StudentMilestone
   milestone:references
   meeting:references
   date:date
-
-User
-  first_name
-  last_name
-  email
-  phone
-  is_volunteer:boolean
 
 MeetingStudent
   meeting:references

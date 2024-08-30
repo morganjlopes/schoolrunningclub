@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_30_011309) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_30_014846) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -94,6 +94,30 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_011309) do
     t.index ["club_id"], name: "index_meetings_on_club_id"
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone"
+    t.string "uuid"
+    t.bigint "ahoy_visit_id"
+    t.boolean "is_admin", default: false
+    t.index ["ahoy_visit_id"], name: "index_users_on_ahoy_visit_id"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  end
+
   create_table "versions", force: :cascade do |t|
     t.string "item_type", null: false
     t.bigint "item_id", null: false
@@ -108,4 +132,5 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_011309) do
   add_foreign_key "clubs", "ahoy_visits"
   add_foreign_key "meetings", "ahoy_visits"
   add_foreign_key "meetings", "clubs"
+  add_foreign_key "users", "ahoy_visits"
 end
