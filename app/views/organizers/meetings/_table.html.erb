@@ -1,0 +1,19 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @meetings.each do |meeting| %>
+      <tr>
+        <td>
+          <%= meeting.name %>
+        </td>
+        <td>
+          <%= link_to "Edit", edit_organizers_club_meeting_path(@club, meeting) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

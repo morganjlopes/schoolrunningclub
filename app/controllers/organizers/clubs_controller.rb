@@ -53,6 +53,12 @@ class Organizers::ClubsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def club_params
-      params.require(:club).permit(:ahoy_visit_id, :name, :description, :rules, :default_lap_distance_in_meters, :slug, :uuid)
+      params.require(:club).permit(
+        :name,
+        :description,
+        :rules,
+        :default_lap_distance_in_meters,
+        :slug, 
+      )
     end
 end

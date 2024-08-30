@@ -6,5 +6,7 @@ class Club < ApplicationRecord
 
   has_paper_trail
 
+  has_many :meetings, dependent: :destroy
+
   validates :name, presence: true
 end

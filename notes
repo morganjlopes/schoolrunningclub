@@ -23,11 +23,16 @@ devise
 trix
 
 
+rails g scaffold Club ahoy_visit:references name description:text rules:text default_lap_distance_in_meters:integer slug uuid:uuid
+
 Club
+  ahoy_visit:references
   name
   description:text
   rules:text
   default_lap_distance_in_meters:integer
+  slug
+  uuid:uuid
 
 Meetings
   club:references
