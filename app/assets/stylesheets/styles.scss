@@ -1,16 +1,84 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require flatpickr
- *= require_self
- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5, {
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.w-sm {
+  max-width: 576px;
+}
+
+.btn {
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: .25px;
+}
+
+.card {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 1rem;
+  .card-header {
+    padding: 1.5rem;
+  }
+  .card-body {
+    padding: 1.5rem;
+  }
+  .card-footer {
+    padding: 1.5rem;
+  }
+}
+
+.radio_buttons {
+  .radio {
+    display: block;
+  }
+
+  label {
+    display: block;
+  }
+
+  input {
+    margin-right: 5px;
+  }
+}
+
+.hint {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+}
+
+.error_notification,
+.field_with_errors .error {
+  border-color: red;
+  background-color: #fff4f4;
+  border: 1px solid red;
+  border-radius: 7px;
+  padding: 14px;
+  display: block;
+}
+
+.error_notification {
+  margin-bottom: 1rem;
+}
+
+.field_with_errors {
+  label, .hint {
+    color: red;
+  }
+  .error {
+    margin-top: .5rem;
+  }
+}

@@ -1,8 +1,7 @@
-<%= @student.first_name %>
-<%= @student.last_name %>
-<%= @student.grade %>
+<div class='text-center'>
+  <h1><%= @student.first_name %> is Registered!</h1>
 
-<label>Parent/Guardian Information</label>
-<%= @student.user.first_name %>
-<%= @student.user.last_name %>
-<%= @student.user.email %>
+  <p class='lead'>Information for <%= @student.first_name %> <%= @student.last_name %> has been successfully submitted.<br>Further details will be sent to <%= @student.user.first_name %> <%= @student.user.last_name %> at <%= @student.user.email %></p>
+
+  <%= link_to 'Add Another Student', new_club_student_path(club_id: @club, sibling_id: @student), class: 'btn btn-outline-primary btn-lg' %>
+</div>

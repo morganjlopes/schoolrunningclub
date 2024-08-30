@@ -1,26 +1,119 @@
 
 <%= simple_form_for([@club, @student]) do |f| %>
-  <%= f.error_notification %>
-  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
-  <div class="form-inputs">
-    <%= f.input :first_name %>
-    <%= f.input :last_name %>
-    <%= f.input :grade, collection: ['Kindergarten', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'] %>
+  <div class='card'>
+    <div class='card-header text-center'>
+      <h1 class=''>
+        Sign Up for <%= @club.name %>
+      </h1>
 
-    <label>Parent/Guardian Information</label>
-    
-    <%= f.input :guardian_first_name, label: 'First Name', required: true %>
-    <%= f.input :guardian_last_name, label: 'Last Name', required: true %>
-    <%= f.input :guardian_phone, label: 'Phone', required: true, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
-    <%= f.input :guardian_email, label: 'Email', required: true %>
+      <p class='mb-0'>
+        Please add one student at a time. If you have multiple students, you'll be prompted to add another student after each submission.
+      </p>
 
-    <% if @student.id.present? && @student.slug.nil? %>
-      <%= f.input :slug %>
-    <% end %>
-  </div>
+      <button type="button" class="btn btn-outline-secondary mt-3" data-bs-toggle="modal" data-bs-target="#clubDetailsModal">
+       View Club Details
+      </button>
 
-  <div class="form-actions">
-    <%= f.button :submit %>
+      <%= content_for :modals do %>
+        <div class="modal fade" id="clubDetailsModal" tabindex="-1" aria-labelledby="clubDetailsModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="clubDetailsModalLabel"><%= @club.name %></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class='field'>
+                  <h3>Description</h3>
+                  <%== @club.description %>
+                </div>
+
+                <div class='field'>
+                  <h3>Rules</h3>
+                  <%== @club.rules %>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary w-100 btn-lg" data-bs-dismiss="modal">Return to Sign Up</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class='card-body'>
+      <%= f.error_notification %>
+      <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+      <fieldset class='field'>
+        <label class='h2'>Student Information</label>
+
+        <p>
+          Please provide the following information for the student who will be participating in the club.
+        </p>
+
+        <div class='row'>
+          <div class='col-6'>
+            <div class='field'>
+              <%= f.input :first_name, label: 'First Name', input_html: { class: 'form-control' } %>
+            </div>
+          </div>
+          <div class='col-6'>
+            <div class='field'>
+              <%= f.input :last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
+            </div>
+          </div>
+        </div>
+
+        <div class='field'>
+          <%= f.input :grade, collection: ['Kindergarten', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'], input_html: { class: 'form-control' }, include_blank: 'Select a Grade' %>
+        </div>
+      </fieldset>
+
+      <fieldset class='field'>
+        <label class='h2'>Parent/Guardian Information</label>
+        
+        <% if @sibling.present? %>
+          <p class='bg-warning bg-opacity-50 rounded rounded-3 p-4'>
+            We tried to save you a step. The following information was provided for the parent or guardian of <%= @sibling.first_name %>. Please review before submitting.
+          </p>
+        <% else %>
+          <p>
+            Please provide the following information for the parent or guardian of the student. This information will be used to update you on your students progress.
+          </p>
+        <% end %>
+
+        <div class='row'>
+          <div class='col-6'>
+            <div class='field'>
+              <%= f.input :guardian_first_name, label: 'First Name', input_html: { class: 'form-control' } %>
+            </div>
+          </div>
+          <div class='col-6'>
+            <div class='field'>
+              <%= f.input :guardian_last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
+            </div>
+          </div>
+        </div>
+
+        <div class='field'>
+          <%= f.input :guardian_phone, label: 'Phone', input_html: { class: 'form-control' }, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
+        </div>
+
+        <div class='field'>
+          <%= f.input :guardian_email, label: 'Email', input_html: { class: 'form-control' } %>
+        </div>
+      </fieldset>
+
+      <% if @student.id.present? && @student.slug.nil? %>
+        <%= f.input :slug %>
+      <% end %>
+    </div>
+
+    <div class="card-footer">
+      <%= f.button :submit, 'Register Student', class: 'btn btn-primary btn-lg w-100' %>
+    </div>
   </div>
 <% end %>

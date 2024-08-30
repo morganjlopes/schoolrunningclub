@@ -25,7 +25,7 @@ trix
 
 rails g scaffold Club ahoy_visit:references name description:text rules:text default_lap_distance_in_meters:integer slug uuid:uuid
 
-Club
+x- Club
   ahoy_visit:references
   name
   description:text
@@ -36,7 +36,7 @@ Club
 
 rails g scaffold Meeting ahoy_visit:references club:references date:date lap_distance_in_meters:integer slug uuid:uuid
 
-Meetings
+x- Meetings
   ahoy_visit:references
   club:references
   date:date
@@ -44,14 +44,14 @@ Meetings
   slug
   uuid:uuid
 
-User
+x- User
   first_name
   last_name
   email
   phone
   is_volunteer:boolean
 
-# rails g scaffold Student ahoy_visit:references user:references club:references first_name last_name grade total_distance_in_meters:integer
+# rails g scaffold Student ahoy_visit:references user:references club:references first_name last_name grade total_distance_in_meters:integer slug uuid:uuid
 
 Students
   ahoy_visit:references

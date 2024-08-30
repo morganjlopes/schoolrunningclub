@@ -3,7 +3,15 @@ class Public::StudentsController < ApplicationController
   before_action :set_student, only: %i[ confirmation ]
 
   def new
-    @student = @club.students.new
+    if params[:sibling_id].present?
+      @sibling = @club.students.friendly.find(params[:sibling_id])
+    end
+    @student = @club.students.new(
+      guardian_email:      @sibling&.user&.email,
+      guardian_first_name: @sibling&.user&.first_name,
+      guardian_last_name:  @sibling&.user&.last_name,
+      guardian_phone:      @sibling&.user&.phone,
+    )
     @student.build_user
   end
 
