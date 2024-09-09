@@ -10,6 +10,8 @@ class Organizers::ClubsController < Organizers::BaseController
 
   def new
     @club = Club.new
+
+    @page_title = "New Running Club"
   end
 
   def edit

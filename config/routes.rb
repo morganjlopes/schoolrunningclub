@@ -8,6 +8,10 @@ Rails.application.routes.draw do
         end
       end
     end
+    
+    get 'pages/home'
+    get 'pages/about'
+    get 'pages/contact'
   end
 
   namespace :organizers do
@@ -24,5 +28,5 @@ Rails.application.routes.draw do
     passwords:          'users/passwords',
   }
 
-  root "organizers/clubs#new"
+  root "public/pages#home"
 end
