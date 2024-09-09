@@ -13,16 +13,16 @@ class Student < ApplicationRecord
   attr_accessor :guardian_last_name
   attr_accessor :guardian_phone
   attr_accessor :guardian_email
+  attr_accessor :guardian_tshirt_size
+
+  accepts_nested_attributes_for :user
 
   validates :first_name,           presence: true
   validates :last_name,            presence: true
   validates :grade,                presence: true
-  validates :guardian_first_name,  presence: true, on: :create
-  validates :guardian_last_name,   presence: true, on: :create
-  validates :guardian_phone,       presence: true, on: :create
-  validates :guardian_email,       presence: true, on: :create
+  validates :tshirt_size,          presence: true
 
-  before_create :_user_information
+  before_validation :_ensure_user
 
   def name
     "#{first_name} #{last_name}"
@@ -34,12 +34,24 @@ class Student < ApplicationRecord
 
   private
 
+  def _ensure_user
+    existing_users = User.where(email: self.user.email)
+    does_user_exist = existing_users.present?
+
+    if does_user_exist
+      self.user = existing_users.first
+    else
+      self.user.password = SecureRandom.hex(8)
+    end
+  end
+
   def _user_information
     existing_user = User.find_or_create_by(email: self.guardian_email) do |user|
-      user.first_name = self.guardian_first_name
-      user.last_name  = self.guardian_last_name
-      user.phone      = self.guardian_phone
-      user.password   = SecureRandom.hex(8)
+      user.first_name  = self.guardian_first_name
+      user.last_name   = self.guardian_last_name
+      user.phone       = self.guardian_phone
+      user.password    = SecureRandom.hex(8)
+      user.tshirt_size = self.guardian_tshirt_size
     end
 
     self.user = existing_user if existing_user.present?

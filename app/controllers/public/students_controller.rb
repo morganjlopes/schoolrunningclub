@@ -6,13 +6,8 @@ class Public::StudentsController < ApplicationController
     if params[:sibling_id].present?
       @sibling = @club.students.friendly.find(params[:sibling_id])
     end
-    @student = @club.students.new(
-      guardian_email:      @sibling&.user&.email,
-      guardian_first_name: @sibling&.user&.first_name,
-      guardian_last_name:  @sibling&.user&.last_name,
-      guardian_phone:      @sibling&.user&.phone,
-    )
-    @student.build_user
+    @student = @club.students.new
+    @student.build_user()
   end
 
   def confirmation
@@ -47,10 +42,21 @@ class Public::StudentsController < ApplicationController
         :grade,
         :total_distance_in_meters,
         :slug,
+        :tshirt_size,
         :guardian_first_name,
         :guardian_last_name,
         :guardian_phone,
         :guardian_email,
+        :guardian_tshirt_size,
+        user_attributes: [
+          :id, 
+          :first_name,
+          :last_name,
+          :email,
+          :phone,
+          :tshirt_size,
+          :can_volunteer
+        ]
       )
     end
 end

@@ -17,6 +17,15 @@ table.table {
   }
 }
 
+label {
+  font-weight: 500;
+}
+
+.form-control {
+  padding: 0.8rem 0.8rem;
+  border-radius: 7px;
+}
+
 .field {
   margin-bottom: 1rem;
 }

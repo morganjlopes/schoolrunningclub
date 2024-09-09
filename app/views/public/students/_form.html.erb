@@ -70,6 +70,11 @@
         <div class='field'>
           <%= f.input :grade, collection: ['Kindergarten', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'], input_html: { class: 'form-control' }, include_blank: 'Select a Grade' %>
         </div>
+
+        <div class='field'>
+          <%= f.input :tshirt_size, collection: all_tshirt_size_options, input_html: { class: 'form-control' }, include_blank: 'Select a Size', label: 'T-shirt Size' %>
+        </div>
+
       </fieldset>
 
       <fieldset class='field'>
@@ -85,26 +90,37 @@
           </p>
         <% end %>
 
-        <div class='row'>
-          <div class='col-6'>
-            <div class='field'>
-              <%= f.input :guardian_first_name, label: 'First Name', input_html: { class: 'form-control' } %>
+        <%= f.association :user do |u| %>
+          <div class='row'>
+            <div class='col-6'>
+              <div class='field'>
+                <%= u.input :first_name, label: 'First Name', input_html: { class: 'form-control' } %>
+              </div>
+            </div>
+            <div class='col-6'>
+              <div class='field'>
+                <%= u.input :last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
+              </div>
             </div>
           </div>
-          <div class='col-6'>
-            <div class='field'>
-              <%= f.input :guardian_last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
-            </div>
+
+          <div class='field'>
+            <%= u.input :phone, label: 'Phone', input_html: { class: 'form-control' }, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
           </div>
-        </div>
 
-        <div class='field'>
-          <%= f.input :guardian_phone, label: 'Phone', input_html: { class: 'form-control' }, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
-        </div>
+          <div class='field'>
+            <%= u.input :email, label: 'Email', input_html: { class: 'form-control' } %>
+          </div>
+          
+          <div class='field'>
+            <%= u.input :can_volunteer, as: :select, collection: {"Yes" => true, 'No' => false}, input_html: { class: 'form-control' }, label: 'Are you willing to volunteer?', include_blank: false %>
+          </div>
 
-        <div class='field'>
-          <%= f.input :guardian_email, label: 'Email', input_html: { class: 'form-control' } %>
-        </div>
+          <div class='field'>
+            <%= u.input :tshirt_size, collection: adult_tshirt_size_options, input_html: { class: 'form-control' }, include_blank: 'Select a Size', label: 'T-shirt Size', hint: "For volunteer shirts, if applicable." %>
+          </div>
+
+        <% end %>
       </fieldset>
 
       <% if @student.id.present? && @student.slug.nil? %>

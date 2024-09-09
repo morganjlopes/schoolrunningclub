@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_30_015323) do
+ActiveRecord::Schema[7.0].define(version: 2024_09_09_193415) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -106,6 +106,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_015323) do
     t.uuid "uuid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "tshirt_size"
     t.index ["ahoy_visit_id"], name: "index_students_on_ahoy_visit_id"
     t.index ["club_id"], name: "index_students_on_club_id"
     t.index ["user_id"], name: "index_students_on_user_id"
@@ -130,6 +131,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_30_015323) do
     t.string "uuid"
     t.bigint "ahoy_visit_id"
     t.boolean "is_admin", default: false
+    t.string "tshirt_size"
+    t.boolean "can_volunteer"
     t.index ["ahoy_visit_id"], name: "index_users_on_ahoy_visit_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

@@ -1,7 +1,63 @@
-<div class='text-center'>
-  <h1><%= @student.first_name %> is Registered!</h1>
+<div class='card'>
+  <div class='card-header text-center'>
+    <h1 class='mb-0'><%= @student.first_name %> is Registered!</h1>
+  </div>
+  <div class='card-body'>
+    <p class='lead'>Information for <%= @student.first_name %> <%= @student.last_name %> has been successfully submitted.<br>Further details will be sent to <%= @student.user.first_name %> <%= @student.user.last_name %> at <%= @student.user.email %></p>
+  </div>
+  <div class='card-footer'>
+    <%= link_to 'Add Another Student', new_club_student_path(club_id: @club, sibling_id: @student), class: 'btn btn-outline-primary btn-lg w-100' %>
+  </div>
+</div>
 
-  <p class='lead'>Information for <%= @student.first_name %> <%= @student.last_name %> has been successfully submitted.<br>Further details will be sent to <%= @student.user.first_name %> <%= @student.user.last_name %> at <%= @student.user.email %></p>
+<div class='card'>
+  <div class='card-header'>
+    <h2 class='mb-0'>Review Details</h2>
+  </div>
+  <div class='card-body'>
+    <section class='field'>
+      <h3>Student Information</h3>
+      <table class='table'>
+        <tbody>
+          <tr>
+            <td width='150px'>Name</td>
+            <td><%= @student.name %></td>
+          </tr>
+          <tr>
+            <td>Grade</td>
+            <td><%= @student.grade %></td>
+          </tr>
+          <tr>
+            <td>T-Shirt Size</td>
+            <td><%= @student.tshirt_size %></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <%= link_to 'Add Another Student', new_club_student_path(club_id: @club, sibling_id: @student), class: 'btn btn-outline-primary btn-lg' %>
+    <section class='field'>
+      <h3>Parent Information</h3>
+
+      <table class='table'>
+        <tbody>
+          <tr>
+            <td width='150px'>Name</td>
+            <td><%= @student.user.name %></td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td><%= @student.user.email %></td>
+          </tr>
+          <tr>
+            <td>Willing to Volunteer?</td>
+            <td><%= @student.user&.can_volunteer ? 'Yes' : 'No' %></td>
+          </tr>
+          <tr>
+            <td>T-Shirt Size</td>
+            <td><%= @student.user&.tshirt_size %></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
 </div>

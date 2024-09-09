@@ -6,4 +6,8 @@ class User < ApplicationRecord
   
   visitable :ahoy_visit
   has_paper_trail
+
+  def name
+    "#{first_name} #{last_name}"
+  end
 end
