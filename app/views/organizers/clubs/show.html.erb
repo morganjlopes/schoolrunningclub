@@ -1,30 +1,32 @@
+<%= content_for(:sticky_bottom) do %>
+  <div class='row'>
+    <div class='col-6'>
+      <%= link_to 'New Meeting', new_organizers_club_meeting_path(@club), class: 'btn btn-outline-primary btn-lg w-100' %>
+    </div>
+    <div class='col-6'>
+      <%= link_to 'New Student', new_club_student_path(@club), target: :_blank, class: 'btn btn-outline-primary btn-lg w-100' %>
+    </div>
+  </div>
+<% end %>
+
 <div id="<%= dom_id @club %>">
-  <p>
-    <strong>Description:</strong>
+  <section class='field'>
+    <h2>Description</h2>
     <%== @club.description %>
-  </p>
+  </section>
 
-  <p>
-    <strong>Rules:</strong>
+  <section class='field'>
+    <h2>Rules</h2>
     <%== @club.rules %>
+  </section>
+
+  <p>
+    <strong>Signup Url</strong><br>
+    <%= new_club_student_url(@club) %>
   </p>
 
   <p>
-    <strong>Default lap distance in meters:</strong>
-    <%= @club.default_lap_distance_in_meters %>
+    <strong>Public Page</strong><br>
+    <%= club_url(@club) %>
   </p>
-
-  <p>
-    <strong>Slug:</strong>
-    <%= @club.slug %>
-  </p>
-
-  <p>
-    <strong>Uuid:</strong>
-    <%= @club.uuid %>
-  </p>
-
 </div>
-
-<%= link_to 'New Meeting', new_organizers_club_meeting_path(@club), class: 'btn btn-primary' %>
-<%= link_to 'Sign Up', new_club_student_path(@club), target: :_blank, class: 'btn btn-primary' %>

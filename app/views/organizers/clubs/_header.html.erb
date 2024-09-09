@@ -1,0 +1,16 @@
+<% if @club.present? && @club.id.present? %>
+  <h1 class='text-center my-4 h4'><%= @club.name %></h1>
+
+  <ul class="nav nav-underline nav-fill mb-3">
+    <li class="nav-item">
+      <%= link_to 'Details', organizers_club_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/clubs'}" %>
+    </li>
+
+    <li class="nav-item">
+      <%= link_to 'Students', organizers_club_students_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/students'}" %>
+    </li>
+    <li class="nav-item">
+      <%= link_to 'Meetings', organizers_club_meetings_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/meetings'}" %>
+    </li>
+  </ul>
+<% end %>

@@ -1,4 +1,4 @@
-class Organizers::MeetingsController < ApplicationController
+class Organizers::MeetingsController < Organizers::BaseController
   before_action :set_club
   before_action :set_meeting, only: %i[ show edit update destroy ]
 

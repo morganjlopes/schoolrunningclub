@@ -1,4 +1,4 @@
-class Organizers::ClubsController < ApplicationController
+class Organizers::ClubsController < Organizers::BaseController
   before_action :set_club, only: %i[ show edit update destroy ]
 
   def index

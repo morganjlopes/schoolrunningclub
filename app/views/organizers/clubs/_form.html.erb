@@ -4,17 +4,25 @@
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
   <div class="form-inputs">
-    <%= f.input :name %>
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' } %>
+    </div>
 
-    <%= f.label :description %>
-    <%= f.input :description, as: :hidden %>
-    <trix-editor input="club_description"></trix-editor>
+    <div class='field'>
+      <%= f.label :description %>
+      <%= f.input :description, as: :hidden %>
+      <trix-editor class='form-control' input="club_description"></trix-editor>
+    </div>
 
-    <%= f.label :rules %>
-    <%= f.input :rules, as: :hidden %>
-    <trix-editor input="club_rules"></trix-editor>
+    <div class='field'>
+      <%= f.label :rules %>
+      <%= f.input :rules, as: :hidden %>
+      <trix-editor class='form-control' input="club_rules"></trix-editor>
+    </div>
 
-    <%= f.input :default_lap_distance_in_meters %>
+    <div class='field'>
+      <%= f.input :default_lap_distance_in_meters, input_html: { class: 'form-control' } %>
+    </div>
 
     <% unless @club.new_record? %>
       <%= f.input :slug %>
@@ -22,7 +30,7 @@
   </div>
 
   <div class="form-actions">
-    <%= f.button :submit %>
+    <%= f.button :submit, class: 'btn btn-primary' %>
     <% if @club.persisted? %>
       <%= link_to "Cancel", [:organizers, @club], class: "btn btn-default" %>
       <%= link_to "Delete", [:organizers, @club], method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>

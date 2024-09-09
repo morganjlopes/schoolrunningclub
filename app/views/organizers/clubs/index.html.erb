@@ -1,5 +1,8 @@
+<%= content_for(:sticky_bottom) do %>
+  <%= link_to "New club", new_organizers_club_path, class: 'btn btn-outline-primary btn-lg w-100' %>
+<% end %>
+
 <h1>Clubs</h1>
 
 <%= render 'table', clubs: @clubs %>
 
-<%= link_to "New club", new_organizers_club_path %>

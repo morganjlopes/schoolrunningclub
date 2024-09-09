@@ -1,0 +1,14 @@
+<div id="<%= dom_id @club %>">
+  <h1 class='text-center'><%= @club.name %></h1>
+  
+  <section class='mb-4'>
+    <%== @club.description %>
+  </section>
+
+  <section class='mb-4'>
+    <h2>Club Rules</h2>
+    <%== @club.rules %>
+  </section>
+</div>
+
+<%= link_to 'Sign Up', new_club_student_path(@club), target: :_blank, class: 'btn btn-primary btn-lg w-100' %>

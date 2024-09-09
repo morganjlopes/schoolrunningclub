@@ -22,31 +22,13 @@
   </head>
 
   <body>
-    <% if notice.present? %>
-      <p class="p-3 text-center bg-success text-white notice"><%= notice %></p>
-    <% end %>
-
-    <% if alert.present? %>
-      <p class="p-3 text-center bg-danger text-white alert"><%= alert %></p>
-    <% end %>
+    <%= render 'layouts/flash_notices' %>
 
     <div class='container w-sm'>
-      <% if @club.present? && @club.id.present? %>
-        <h1 class='text-center my-4'><%= @club.name %></h1>
-
-        <ul class="nav nav-underline nav-fill mb-3">
-          <li class="nav-item">
-            <%= link_to 'Students', organizers_club_students_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/students'}" %>
-          </li>
-          <li class="nav-item">
-            <%= link_to 'Meetings', organizers_club_meetings_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/meetings'}" %>
-          </li>
-        </ul>
-      <% end %>
-
       <%= yield %>
     </div>
 
+    <%= render 'layouts/footer' %>
     <%= yield(:modals) %>
   </body>
 </html>

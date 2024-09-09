@@ -1,4 +1,4 @@
-class Organizers::StudentsController < ApplicationController
+class Organizers::StudentsController < Organizers::BaseController
   before_action :set_club
   before_action :set_student, only: %i[ show edit update destroy ]
 
