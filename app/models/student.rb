@@ -35,6 +35,8 @@ class Student < ApplicationRecord
   private
 
   def _ensure_user
+    return true if self.user_id.present?
+
     existing_users = User.where(email: self.user.email)
     does_user_exist = existing_users.present?
 
@@ -43,17 +45,5 @@ class Student < ApplicationRecord
     else
       self.user.password = SecureRandom.hex(8)
     end
-  end
-
-  def _user_information
-    existing_user = User.find_or_create_by(email: self.guardian_email) do |user|
-      user.first_name  = self.guardian_first_name
-      user.last_name   = self.guardian_last_name
-      user.phone       = self.guardian_phone
-      user.password    = SecureRandom.hex(8)
-      user.tshirt_size = self.guardian_tshirt_size
-    end
-
-    self.user = existing_user if existing_user.present?
   end
 end

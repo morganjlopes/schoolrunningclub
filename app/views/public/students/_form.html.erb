@@ -77,51 +77,57 @@
 
       </fieldset>
 
-      <fieldset class='field'>
-        <label class='h2'>Parent/Guardian Information</label>
-        
-        <% if @sibling.present? %>
-          <p class='bg-warning bg-opacity-50 rounded rounded-3 p-4'>
-            We tried to save you a step. The following information was provided for the parent or guardian of <%= @sibling.first_name %>. Please review before submitting.
-          </p>
-        <% else %>
-          <p>
-            Please provide the following information for the parent or guardian of the student. This information will be used to update you on your students progress.
-          </p>
-        <% end %>
-
-        <%= f.association :user do |u| %>
-          <div class='row'>
-            <div class='col-6'>
-              <div class='field'>
-                <%= u.input :first_name, label: 'First Name', input_html: { class: 'form-control' } %>
-              </div>
-            </div>
-            <div class='col-6'>
-              <div class='field'>
-                <%= u.input :last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
-              </div>
-            </div>
-          </div>
-
-          <div class='field'>
-            <%= u.input :phone, label: 'Phone', input_html: { class: 'form-control' }, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
-          </div>
-
-          <div class='field'>
-            <%= u.input :email, label: 'Email', input_html: { class: 'form-control' } %>
-          </div>
+      <% if @sibling.present? %>
+        <%= f.hidden_field :user_id, value: @sibling.user_id %>
+        <p class='bg-light p-4 rounded rounded-3'>The parent/guardian will be the same as <%= @sibling.first_name %>. If you'd like to add a seperate parent/guardian, <%= link_to 'click here', new_club_student_path(@club) %>.</p>
+      <% else %>
+        <fieldset class='field'>
+          <label class='h2'>Parent/Guardian Information</label>
           
-          <div class='field'>
-            <%= u.input :can_volunteer, as: :select, collection: {"Yes" => true, 'No' => false}, input_html: { class: 'form-control' }, label: 'Are you willing to volunteer?', include_blank: false %>
-          </div>
+          <% if @sibling.present? %>
+            <p class='bg-warning bg-opacity-50 rounded rounded-3 p-4'>
+              We tried to save you a step. The following information was provided for the parent or guardian of <%= @sibling.first_name %>. Please review before submitting.
+            </p>
+          <% else %>
+            <p>
+              Please provide the following information for the parent or guardian of the student. This information will be used to update you on your students progress.
+            </p>
+          <% end %>
 
-          <div class='field'>
-            <%= u.input :tshirt_size, collection: adult_tshirt_size_options, input_html: { class: 'form-control' }, include_blank: 'Select a Size', label: 'T-shirt Size', hint: "For volunteer shirts, if applicable." %>
-          </div>
+          <%= f.association :user do |u| %>
+            <div class='row'>
+              <div class='col-6'>
+                <div class='field'>
+                  <%= u.input :first_name, label: 'First Name', input_html: { class: 'form-control' } %>
+                </div>
+              </div>
+              <div class='col-6'>
+                <div class='field'>
+                  <%= u.input :last_name, label: 'Last Name', input_html: { class: 'form-control' } %>
+                </div>
+              </div>
+            </div>
 
-        <% end %>
-      </fieldset>
+            <div class='field'>
+              <%= u.input :phone, label: 'Phone', input_html: { class: 'form-control' }, hint: 'Your phone number is used in the event of emergency or last minute updates.' %>
+            </div>
+
+            <div class='field'>
+              <%= u.input :email, label: 'Email', input_html: { class: 'form-control' } %>
+            </div>
+            
+            <div class='field'>
+              <%= u.input :can_volunteer, as: :select, collection: {"Yes" => true, 'No' => false}, input_html: { class: 'form-control' }, label: 'Are you willing to volunteer?', include_blank: false %>
+            </div>
+
+            <div class='field'>
+              <%= u.input :tshirt_size, collection: adult_tshirt_size_options, input_html: { class: 'form-control' }, include_blank: 'Select a Size', label: 'T-shirt Size', hint: "For volunteer shirts, if applicable." %>
+            </div>
+
+          <% end %>
+        </fieldset>
+      <% end %>
+
 
       <% if @student.id.present? && @student.slug.nil? %>
         <%= f.input :slug %>

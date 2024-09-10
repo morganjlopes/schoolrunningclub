@@ -48,6 +48,7 @@ class Public::StudentsController < ApplicationController
         :guardian_phone,
         :guardian_email,
         :guardian_tshirt_size,
+        :user_id,
         user_attributes: [
           :id, 
           :first_name,
