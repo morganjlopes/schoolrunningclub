@@ -1,3 +1,80 @@
 <div id="<%= dom_id meeting %>">
   <h1 class='text-center'><%= format_datetime(meeting.start_at) %></h1>
+  
+  <ul class='list-inline text-center'>
+    <li class='list-inline-item'>
+      <label>Students</label>
+      <%= meeting.students.count %>
+    </li>
+    <li class='list-inline-item'>•</li>
+    <li class='list-inline-item'>
+      <label>Total Laps</label>
+      <%= meeting.total_laps_count %>
+    </li>
+    <li class='list-inline-item'>•</li>
+    <li class='list-inline-item'>
+      <label>Distance (in Miles)</label>
+      <%= meeting.total_distance_in_miles.round(2) %>
+    </li>
+  </ul>
+
+  <% if false %>
+    <div class="dropdown d-inline-block">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <%= params[:scope] || 'All Students' %>
+      </button>
+      <ul class="dropdown-menu w-100">
+        <li>
+          <%= link_to 'All Students', url_for(scope: nil), class: 'dropdown-item' %>
+        </li>
+        <% ['unchecked', 'checked_in', 'checked_out'].each do |scope| %>
+          <li>
+            <%= link_to scope.humanize, url_for(scope: scope), class: 'dropdown-item' %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="dropdown d-inline-block">
+    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <%= params[:grade] || 'All Grades' %>
+    </button>
+    <ul class="dropdown-menu w-100">
+      <li>
+        <%= link_to 'All Grades', url_for(grade: nil), class: 'dropdown-item' %>
+      </li>
+      <% meeting.club.students.grades.each do |grade| %>
+        <li>
+          <%= link_to grade, url_for(grade: grade), class: 'dropdown-item' %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class='text-center'>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @students.each do |student| %>
+        <tr>
+          <td>
+            <%= student.alias %><br>
+            <small><%= student.grade %></small>
+          </td>
+          <td>
+            <% unless meeting.checked_in_students.include?(student) %>
+              <%= link_to 'Checkin', organizers_meeting_students_url(meeting_student: {meeting_id: meeting.id, student_id: student.id}), method: :post, class: 'btn btn-outline-primary w-100' %>
+            <% else %>
+              <%= render 'organizers/meeting_students/form', meeting_student: student.meeting_student(meeting) %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </div>

@@ -1,0 +1,14 @@
+
+<%= simple_form_for([:organizers, meeting_student]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class='d-none'>
+    <%= f.input :checkout_at, input_html: { value: Time.zone.now } %>
+  </div>
+
+  <div class="input-group">
+    <%= f.select :laps_count, (0..30).to_a, {}, {class: 'form-control'} %>
+    <%= f.button :submit, 'Save Laps', class: "btn #{meeting_student.is_checked_in? ? 'btn-primary' : 'text-secondary btn-light'}" %>
+  </div>
+<% end %>

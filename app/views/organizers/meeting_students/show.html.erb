@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @meeting_student %>
+
+<div>
+  <%= link_to "Edit this meeting student", edit_meeting_student_path(@meeting_student) %> |
+  <%= link_to "Back to meeting students", meeting_students_path %>
+
+  <%= button_to "Destroy this meeting student", @meeting_student, method: :delete %>
+</div>

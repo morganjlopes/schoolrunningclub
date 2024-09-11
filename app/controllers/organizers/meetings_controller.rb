@@ -7,6 +7,8 @@ class Organizers::MeetingsController < Organizers::BaseController
   end
 
   def show
+    @students = @meeting.club.students
+    @students = params[:grade].present? ? @students.where(grade: params[:grade]) : @students
   end
 
   def new

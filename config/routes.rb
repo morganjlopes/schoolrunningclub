@@ -19,6 +19,8 @@ Rails.application.routes.draw do
       resources :meetings
       resources :students
     end
+
+    resources :meeting_students
   end
   
   devise_for :users, controllers: {

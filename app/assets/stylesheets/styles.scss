@@ -38,6 +38,10 @@ label {
   border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: .25px;
+  &:not(.btn-sm) {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
 }
 
 .card {

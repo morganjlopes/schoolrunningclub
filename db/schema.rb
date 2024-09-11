@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_09_09_193415) do
+ActiveRecord::Schema[7.0].define(version: 2024_09_11_200044) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "ahoy_events", force: :cascade do |t|
@@ -79,6 +80,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_09_09_193415) do
     t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
     t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "meeting_students", force: :cascade do |t|
+    t.bigint "meeting_id", null: false
+    t.bigint "student_id", null: false
+    t.datetime "checkin_at"
+    t.datetime "checkout_at"
+    t.integer "laps_count"
+    t.integer "distance_in_meters"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_students_on_meeting_id"
+    t.index ["student_id"], name: "index_meeting_students_on_student_id"
   end
 
   create_table "meetings", force: :cascade do |t|
@@ -150,6 +164,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_09_09_193415) do
   end
 
   add_foreign_key "clubs", "ahoy_visits"
+  add_foreign_key "meeting_students", "meetings"
+  add_foreign_key "meeting_students", "students"
   add_foreign_key "meetings", "ahoy_visits"
   add_foreign_key "meetings", "clubs"
   add_foreign_key "students", "ahoy_visits"

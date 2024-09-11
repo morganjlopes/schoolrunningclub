@@ -9,6 +9,9 @@ class Student < ApplicationRecord
   belongs_to :user, required: false
   belongs_to :club
 
+  has_many :meeting_students, dependent: :destroy
+  has_many :meetings, through: :meeting_students
+
   attr_accessor :guardian_first_name
   attr_accessor :guardian_last_name
   attr_accessor :guardian_phone
@@ -34,6 +37,10 @@ class Student < ApplicationRecord
 
   def name_and_grade
     "#{first_name} #{last_name} #{grade}"
+  end
+
+  def meeting_student(meeting)
+    meeting_students.find_by(meeting: meeting)
   end
 
   def self.guardians

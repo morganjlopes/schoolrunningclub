@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Meeting students</h1>
+
+<div id="meeting_students">
+  <% @meeting_students.each do |meeting_student| %>
+    <%= render meeting_student %>
+    <p>
+      <%= link_to "Show this meeting student", meeting_student %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New meeting student", new_meeting_student_path %>
