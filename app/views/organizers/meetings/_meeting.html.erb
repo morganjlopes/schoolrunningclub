@@ -1,27 +1,3 @@
 <div id="<%= dom_id meeting %>">
-  <p>
-    <strong>Club:</strong>
-    <%= meeting.club_id %>
-  </p>
-
-  <p>
-    <strong>Date:</strong>
-    <%= meeting.start_at %>
-  </p>
-
-  <p>
-    <strong>Lap distance in meters:</strong>
-    <%= meeting.lap_distance_in_meters %>
-  </p>
-
-  <p>
-    <strong>Slug:</strong>
-    <%= meeting.slug %>
-  </p>
-
-  <p>
-    <strong>Uuid:</strong>
-    <%= meeting.uuid %>
-  </p>
-
+  <h1 class='text-center'><%= format_datetime(meeting.start_at) %></h1>
 </div>

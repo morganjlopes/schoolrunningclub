@@ -3,5 +3,12 @@
   <%= link_to "New Student", new_organizers_club_student_path(@club), class: 'btn btn-outline-primary btn-lg w-100' %>
 <% end %>
 
+<p class='text-center'>
+  <%= pluralize(@students.count, 'Student') %> (<%= pluralize(@students.guardians.count, 'Household') %>) in
+  <%= pluralize(@students.grades.count, 'Grades') %>
+</p>
+
+<hr>
+
 <%= render 'table', students: @students %>
 

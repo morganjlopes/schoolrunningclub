@@ -28,8 +28,22 @@ class Student < ApplicationRecord
     "#{first_name} #{last_name}"
   end
 
+  def alias
+    "#{first_name} #{last_name[0]}."
+  end
+
   def name_and_grade
     "#{first_name} #{last_name} #{grade}"
+  end
+
+  def self.guardians
+    user_ids = self.pluck(:user_id).uniq.sort
+
+    User.where(id: user_ids)
+  end
+
+  def self.grades
+    self.pluck(:grade).uniq.sort
   end
 
   private
