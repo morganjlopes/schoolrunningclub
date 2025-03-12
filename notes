@@ -53,7 +53,7 @@ x- User
 
 # rails g scaffold Student ahoy_visit:references user:references club:references first_name last_name grade total_distance_in_meters:integer slug uuid:uuid
 
-Students
+x - Students
   ahoy_visit:references
   user:references
   club:references
@@ -67,6 +67,8 @@ StudentMilestone
   milestone:references
   meeting:references
   date:date
+
+# rails g scaffold MeetingStudent meeting:references student:references checkin_at:datetime checkout_at:datetime laps_count:integer distance_in_meters:integer
 
 MeetingStudent
   meeting:references

@@ -18,6 +18,43 @@
     </li>
   </ul>
 
+  <div class="accordion" id="accordionExample">
+    <% @students.group_by(&:grade).sort.each do |grade, students| %>
+      <div class="accordion-item">
+        <h2 class="accordion-header sticky-top">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<%= grade %>" aria-expanded="false" aria-controls="collapse<%= grade %>">
+            <%= grade %>
+          </button>
+        </h2>
+        <div id="collapse<%= grade %>" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <table class='table'>
+              <tbody>
+                <% students.each do |student| %>
+                  <tr>
+                    <td>
+                      <%= student.alias %><br>
+                      <% unless grade.present? %>
+                        <small><%= student.grade %></small>
+                      <% end %>
+                    </td>
+                    <td>
+                      <% unless meeting.checked_in_students.include?(student) %>
+                        <%= link_to 'Checkin', organizers_meeting_students_url(meeting_student: {meeting_id: meeting.id, student_id: student.id}), method: :post, class: 'btn btn-outline-primary w-100' %>
+                      <% else %>
+                        <%= render 'organizers/meeting_students/form', meeting_student: student.meeting_student(meeting) %>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
   <% if false %>
     <div class="dropdown d-inline-block">
       <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -35,46 +72,4 @@
       </ul>
     </div>
   <% end %>
-
-  <div class="dropdown d-inline-block">
-    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-      <%= params[:grade] || 'All Grades' %>
-    </button>
-    <ul class="dropdown-menu w-100">
-      <li>
-        <%= link_to 'All Grades', url_for(grade: nil), class: 'dropdown-item' %>
-      </li>
-      <% meeting.club.students.grades.each do |grade| %>
-        <li>
-          <%= link_to grade, url_for(grade: grade), class: 'dropdown-item' %>
-        </li>
-      <% end %>
-    </ul>
-  </div>
-
-  <table class='table'>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th class='text-center'>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @students.each do |student| %>
-        <tr>
-          <td>
-            <%= student.alias %><br>
-            <small><%= student.grade %></small>
-          </td>
-          <td>
-            <% unless meeting.checked_in_students.include?(student) %>
-              <%= link_to 'Checkin', organizers_meeting_students_url(meeting_student: {meeting_id: meeting.id, student_id: student.id}), method: :post, class: 'btn btn-outline-primary w-100' %>
-            <% else %>
-              <%= render 'organizers/meeting_students/form', meeting_student: student.meeting_student(meeting) %>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
 </div>

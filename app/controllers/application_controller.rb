@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
   after_action :_track_action
 
   def set_club
-    @club = Club.friendly.find(params[:club_id])
+    @club = Club.find(params[:club_id])
   end
 
   protected

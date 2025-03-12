@@ -20,6 +20,10 @@ class Meeting < ApplicationRecord
     students.where(id: checkedin_ids)
   end
 
+  def grades
+    club.students.grades
+  end
+
   def name
     start_at.strftime("%A, %B %e, %Y")
   end

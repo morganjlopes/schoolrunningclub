@@ -17,8 +17,8 @@
             <%= student.grade %>
           </td>
           <td class='text-end'>
-            <%= link_to "Edit", edit_organizers_club_student_path(@club, student), class: 'btn btn-link' %>
-            <%= link_to 'View', organizers_club_student_path(@club, student), class: 'btn btn-outline-primary' %>
+            <%= link_to "Edit", edit_organizers_club_student_path(student.club, student), class: 'btn btn-link' %>
+            <%= link_to 'View', organizers_club_student_path(student.club, student), class: 'btn btn-outline-primary' %>
           </td>
         </tr>
       <% end %>
