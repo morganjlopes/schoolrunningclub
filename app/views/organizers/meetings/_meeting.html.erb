@@ -1,20 +1,17 @@
 <div id="<%= dom_id meeting %>">
-  <h1 class='text-center'><%= format_datetime(meeting.start_at) %></h1>
+  <h1 class='text-center'><%= format_date(meeting.start_at) %></h1>
   
   <ul class='list-inline text-center'>
     <li class='list-inline-item'>
-      <label>Students</label>
-      <%= meeting.students.count %>
+      <%= pluralize(meeting.students.count, "Student") %>
     </li>
     <li class='list-inline-item'>•</li>
     <li class='list-inline-item'>
-      <label>Total Laps</label>
-      <%= meeting.total_laps_count %>
+      <%= pluralize(meeting.total_laps_count, "Total Lap") %>
     </li>
     <li class='list-inline-item'>•</li>
     <li class='list-inline-item'>
-      <label>Distance (in Miles)</label>
-      <%= meeting.total_distance_in_miles.round(2) %>
+      <%= pluralize(meeting.total_distance_in_miles.round(0), "Mile") %>
     </li>
   </ul>
 
@@ -40,7 +37,7 @@
                     </td>
                     <td>
                       <% unless meeting.checked_in_students.include?(student) %>
-                        <%= link_to 'Checkin', organizers_meeting_students_url(meeting_student: {meeting_id: meeting.id, student_id: student.id}), method: :post, class: 'btn btn-outline-primary w-100' %>
+                        <%= link_to 'Checkin', organizers_meeting_students_url(meeting_student: { meeting_id: meeting.id, student_id: student.id }), id: "student_#{student.uuid}", method: :post, remote: true, class: 'btn btn-outline-primary w-100 ajax-button' %>
                       <% else %>
                         <%= render 'organizers/meeting_students/form', meeting_student: student.meeting_student(meeting) %>
                       <% end %>
@@ -54,22 +51,8 @@
       </div>
     <% end %>
   </div>
+</div>
 
-  <% if false %>
-    <div class="dropdown d-inline-block">
-      <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <%= params[:scope] || 'All Students' %>
-      </button>
-      <ul class="dropdown-menu w-100">
-        <li>
-          <%= link_to 'All Students', url_for(scope: nil), class: 'dropdown-item' %>
-        </li>
-        <% ['unchecked', 'checked_in', 'checked_out'].each do |scope| %>
-          <li>
-            <%= link_to scope.humanize, url_for(scope: scope), class: 'dropdown-item' %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<div class='mt-4 text-center'>
+  <%= link_to 'Refresh Page', '#', class: 'triggerRefresh btn btn-outline-secondary px-4' %>
 </div>

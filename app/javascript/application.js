@@ -9,4 +9,28 @@ $(document).on('turbo:load', function() {
     enableTime: true,
     dateFormat: "Y-m-d H:i",
   });
+
+  function disable_btn(button) {
+    button.addClass('disabled');
+    button.addClass('text-secondary btn-light');
+    button.removeClass('btn-outline-primary');
+    button.attr('disabled', true);
+    button.text('Saved!');
+    button.html('Saved!');
+  }
+  
+  $('.ajax-button').on('ajax:success', function(event) {
+    var button = $(this);
+    disable_btn(button);
+  });
+
+  $('form').on('ajax:success', function(event) {
+    var button = $('.ajax-button', this);
+    disable_btn(button);
+  });
+
+  $(document).on('click', '.triggerRefresh', function() {
+    location.reload();
+  });
 })
+

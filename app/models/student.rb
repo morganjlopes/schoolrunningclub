@@ -44,7 +44,7 @@ class Student < ApplicationRecord
   end
 
   def self.guardians
-    user_ids = self.pluck(:user_id).uniq.sort
+    user_ids = self.pluck(:user_id).uniq
 
     User.where(id: user_ids)
   end
@@ -56,7 +56,7 @@ class Student < ApplicationRecord
   private
 
   def _ensure_user
-    return true if self.user_id.present?
+    return true if self.user_id.present? || self.user.present? == false
 
     existing_users = User.where(email: self.user.email)
     does_user_exist = existing_users.present?

@@ -4,16 +4,25 @@
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
   <div class="form-inputs">
-    <div class='field'>
-      <%= f.input :first_name, input_html: { class: 'form-control' } %>
+    <div class='row'>
+      <div class='col-sm-6'>
+        <div class='field'>
+          <%= f.input :first_name, input_html: { class: 'form-control' } %>
+        </div>
+      </div>
+      <div class='col-sm-6'>
+        <div class='field'>
+          <%= f.input :last_name, input_html: { class: 'form-control' } %>
+        </div>
+      </div>
     </div>
 
     <div class='field'>
-      <%= f.input :last_name, input_html: { class: 'form-control' } %>
+      <%= f.input :grade, collection: ['Kindergarten', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'], input_html: { class: 'form-control' } %>
     </div>
 
     <div class='field'>
-      <%= f.input :grade, input_html: { class: 'form-control' } %>
+      <%= f.input :tshirt_size, collection: all_tshirt_size_options, input_html: { class: 'form-control' } %>
     </div>
 
   </div>

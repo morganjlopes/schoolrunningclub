@@ -13,7 +13,7 @@ class Organizers::MeetingsController < Organizers::BaseController
 
   def new
     @meeting    = @club.meetings.new(
-      lap_distance_in_meters: @club.default_lap_distance_in_meters,
+      lap_distance_in_meters: @club.default_lap_distance_in_meters || 300,
     )
     @page_title = "New Meeting"
   end

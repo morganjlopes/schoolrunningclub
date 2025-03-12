@@ -21,7 +21,7 @@ class Organizers::StudentsController < Organizers::BaseController
 
     respond_to do |format|
       if @student.save
-        format.html { redirect_to student_url(@student), notice: "Student was successfully created." }
+        format.html { redirect_to organizers_club_students_url(@student.club), notice: "Student was successfully created." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -31,7 +31,7 @@ class Organizers::StudentsController < Organizers::BaseController
   def update
     respond_to do |format|
       if @student.update(student_params)
-        format.html { redirect_to student_url(@student), notice: "Student was successfully updated." }
+        format.html { redirect_to organizers_club_students_url(@student.club), notice: "Student was successfully updated." }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end
@@ -54,6 +54,12 @@ class Organizers::StudentsController < Organizers::BaseController
 
     # Only allow a list of trusted parameters through.
     def student_params
-      params.require(:student).permit(:ahoy_visit_id, :user_id, :club_id, :first_name, :last_name, :grade, :total_distance_in_meters, :slug, :uuid)
+      params.require(:student).permit(
+        :first_name,
+        :last_name,
+        :grade,
+        :tshirt_size,
+        :total_distance_in_meters,
+      )
     end
 end

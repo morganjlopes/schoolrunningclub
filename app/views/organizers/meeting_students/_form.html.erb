@@ -1,5 +1,5 @@
 
-<%= simple_form_for([:organizers, meeting_student]) do |f| %>
+<%= simple_form_for([:organizers, meeting_student], remote: true) do |f| %>
   <%= f.error_notification %>
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
@@ -9,6 +9,6 @@
 
   <div class="input-group">
     <%= f.select :laps_count, (0..30).to_a, {}, {class: 'form-control'} %>
-    <%= f.button :submit, 'Save Laps', class: "btn #{meeting_student.is_checked_in? ? 'btn-primary' : 'text-secondary btn-light'}" %>
+    <%= f.button :submit, 'Save Laps', class: "ajax-button btn #{meeting_student.is_checked_in? ? 'btn-primary' : 'text-secondary btn-light'}", data: { disable_with: "Saving..." } %>
   </div>
 <% end %>
