@@ -155,6 +155,8 @@ GEM
     nio4r (2.7.3)
     nokogiri (1.16.7-arm64-darwin)
       racc (~> 1.4)
+    nokogiri (1.16.7-x86_64-darwin)
+      racc (~> 1.4)
     nokogiri (1.16.7-x86_64-linux)
       racc (~> 1.4)
     orm_adapter (0.5.0)
@@ -214,6 +216,7 @@ GEM
       railties (>= 5.2)
     rexml (3.3.6)
       strscan
+    ruby_http_client (3.5.5)
     rubyzip (2.3.2)
     safely_block (0.4.0)
     sassc (2.4.0)
@@ -230,6 +233,8 @@ GEM
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
+    sendgrid-ruby (6.7.0)
+      ruby_http_client (~> 3.4)
     simple_form (5.3.1)
       actionpack (>= 5.2)
       activemodel (>= 5.2)
@@ -270,6 +275,7 @@ GEM
 
 PLATFORMS
   arm64-darwin-21
+  x86_64-darwin-24
   x86_64-linux
 
 DEPENDENCIES
@@ -292,6 +298,7 @@ DEPENDENCIES
   redis (~> 4.0)
   sassc-rails
   selenium-webdriver
+  sendgrid-ruby (~> 6.0)
   simple_form
   sprockets-rails
   stimulus-rails

@@ -18,6 +18,7 @@ Rails.application.routes.draw do
     resources :clubs do
       resources :meetings
       resources :students
+      resource :email, only: [:new, :create], controller: 'emails'
     end
 
     resources :meeting_students

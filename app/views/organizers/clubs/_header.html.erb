@@ -12,5 +12,8 @@
     <li class="nav-item">
       <%= link_to 'Meetings', organizers_club_meetings_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/meetings'}" %>
     </li>
+    <li class="nav-item">
+      <%= link_to 'Email Group', new_organizers_club_email_path(@club), class: "nav-link #{'active' if params[:controller] == 'organizers/emails'}" %>
+    </li>
   </ul>
 <% end %>

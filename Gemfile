@@ -21,6 +21,7 @@ gem "sassc-rails"
 gem 'flatpickr'
 gem 'devise'
 gem "jquery-rails"
+gem 'sendgrid-ruby', '~> 6.0'
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
