@@ -16,7 +16,12 @@ Rails.application.routes.draw do
 
   namespace :organizers do
     resources :clubs do
-      resources :meetings
+      resources :meetings do
+        member do
+          get :report
+        end
+      end
+
       resources :students
     end
 

@@ -1,0 +1,64 @@
+<div class='row text-center h3 mb-4'>
+  <div class='col-4'>
+    <%= @meeting.students.count %><br>
+    <%= "Students" %>
+  </div>
+  <div class='col-4'>
+    <%= @meeting.total_laps_count %><br>
+    <%= "Total Laps" %>
+  </div>
+  <div class='col-4'>
+    <%= @meeting.total_distance_in_miles.round(0) %><br>
+    <%= "Miles" %>
+  </div>
+</div>
+
+<% [
+  'Kindergarten',
+  '1st',
+  '2nd',
+  '3rd',
+  '4th',
+  '5th',
+  '6th',
+  '7th',
+  '8th',
+  '9th',
+  '10th',
+  '11th',
+  '12th'].each do |grade| %>
+  <% meeting_students = @meeting_students.checked_out.joins(:student).where(students: { grade: grade }).order(laps_count: :desc) %>
+  <% next if meeting_students.empty? %>
+
+  <h2><%= grade %></h2>
+
+  <div class='card'>
+    <div class='card-body'>
+      <table class='table'>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class='text-center'>Laps</th>
+            <th class='text-center'>Distance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% meeting_students.each do |meeting_student| %>
+            <tr>
+              <td><%= meeting_student.student.first_name %></td>
+              <td class='text-center'><%= meeting_student.laps_count %></td>
+              <td class='text-center'><%= convert_meters_to_miles(meeting_student.distance_in_meters) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot class='text-strong'>
+          <tr>
+            <td class=''>Total (<%= meeting_students.count %>)</td>
+            <td class='text-center'><%= meeting_students.sum(:laps_count) %></td>
+            <td class='text-center'><%= convert_meters_to_miles(meeting_students.sum(:distance_in_meters)) %></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+<% end %>

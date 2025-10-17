@@ -4,6 +4,7 @@
       <tr>
         <th>Name</th>
         <th class='text-center'>Grade</th>
+        <th class='text-center'>Total Distance</th>
         <th></th>
       </tr>
     </thead>
@@ -15,6 +16,9 @@
           </td>
           <td class='text-center'>
             <%= student.grade %>
+          </td>
+          <td class='text-center'>
+            <%= convert_meters_to_miles(student.total_distance_in_meters) %>
           </td>
           <td class='text-end'>
             <%= link_to "Edit", edit_organizers_club_student_path(student.club, student), class: 'btn btn-link' %>

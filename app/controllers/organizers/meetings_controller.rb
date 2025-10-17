@@ -1,6 +1,6 @@
 class Organizers::MeetingsController < Organizers::BaseController
   before_action :set_club
-  before_action :set_meeting, only: %i[ show edit update destroy ]
+  before_action :set_meeting, only: %i[ show report edit update destroy ]
 
   def index
     @meetings = @club.meetings.all
@@ -9,6 +9,11 @@ class Organizers::MeetingsController < Organizers::BaseController
   def show
     @students = @meeting.club.students
     @students = params[:grade].present? ? @students.where(grade: params[:grade]) : @students
+  end
+
+  def report
+    @students = @meeting.club.students
+    @meeting_students = @meeting.meeting_students
   end
 
   def new

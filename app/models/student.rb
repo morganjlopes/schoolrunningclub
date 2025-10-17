@@ -9,8 +9,8 @@ class Student < ApplicationRecord
   belongs_to :user, required: false
   belongs_to :club
 
-  has_many :meeting_students, dependent: :destroy
-  has_many :meetings, through: :meeting_students
+  has_many :meeting_students, -> { order(meeting_id: :desc) }, dependent: :destroy
+  has_many :meetings, -> { order(start_at: :desc) }, through: :meeting_students
 
   attr_accessor :guardian_first_name
   attr_accessor :guardian_last_name
@@ -41,6 +41,18 @@ class Student < ApplicationRecord
 
   def meeting_student(meeting)
     meeting_students.find_by(meeting: meeting)
+  end
+
+  def total_distance_in_meters
+    meeting_students.sum(:distance_in_meters)
+  end
+
+  def average_laps_per_meeting
+    meeting_students.average(:laps_count).round(2)
+  end
+
+  def average_distance_per_meeting
+    meeting_students.average(:distance_in_meters)
   end
 
   def self.guardians
