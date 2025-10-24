@@ -10,7 +10,9 @@ class UserMailer < ApplicationMailer
     @meeting         = @meeting_student.meeting
 
     if @guardian.present? && @guardian.email.present?
-      mail to: @guardian.email, subject: "Today's Rundown for #{ @student.first_name } from #{ @club.name }"
+      mail to: @guardian.email,
+           subject: "Today's Rundown for #{ @student.first_name } from #{ @club.name }",
+           reply_to: "morganjlopes@gmail.com"
     end
   end
 end
