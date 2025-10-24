@@ -62,3 +62,7 @@
     </div>
   </div>
 <% end %>
+
+<div class='text-center'>
+  <%= button_to 'Mark as Complete', mark_as_complete_organizers_club_meeting_path(@meeting.club, @meeting), method: :put, class: 'btn text-success my-4', data: { confirm: 'Are you sure you want to mark this meeting as complete?' } %>
+</div>
