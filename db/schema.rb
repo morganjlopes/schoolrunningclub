@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_09_11_200044) do
+ActiveRecord::Schema[7.0].define(version: 2025_10_21_224514) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -104,6 +104,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_09_11_200044) do
     t.uuid "uuid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "completed_at"
     t.index ["ahoy_visit_id"], name: "index_meetings_on_ahoy_visit_id"
     t.index ["club_id"], name: "index_meetings_on_club_id"
   end

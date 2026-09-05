@@ -1,17 +1,12 @@
 <div id="<%= dom_id student %>">
   <p>
-    <strong>Ahoy visit:</strong>
-    <%= student.ahoy_visit_id %>
-  </p>
-
-  <p>
     <strong>User:</strong>
-    <%= student.user_id %>
+    <%= student.user&.name %>
   </p>
 
   <p>
     <strong>Club:</strong>
-    <%= student.club_id %>
+    <%= student.club&.name %>
   </p>
 
   <p>
@@ -30,18 +25,35 @@
   </p>
 
   <p>
-    <strong>Total distance in meters:</strong>
-    <%= student.total_distance_in_meters %>
+    <strong>Total Distance:</strong>
+    <%= convert_meters_to_miles(student.total_distance_in_meters) %>
   </p>
 
   <p>
-    <strong>Slug:</strong>
-    <%= student.slug %>
+    <strong>Average Laps per Meeting:</strong>
+    <%= student.average_laps_per_meeting %>
   </p>
 
-  <p>
-    <strong>Uuid:</strong>
-    <%= student.uuid %>
-  </p>
+  <h2>Meetings</h2>
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th class='text-center'>Laps</th>
+        <th class='text-center'>Distance</th>
+        <th class='text-center'>Checkin</th>
+        <th class='text-center'>Checkout</th>
+      </tr>
+    </thead>
+    <% student.meeting_students.each do |meeting_student| %>
+      <tr>
+        <td><%= format_date(meeting_student.meeting.start_at) %></td>
+        <td class='text-center'><%= meeting_student.laps_count %></td>
+        <td class='text-center'><%= convert_meters_to_miles(meeting_student.distance_in_meters) %></td>
+        <td class='text-center'><%= format_time(meeting_student.checkin_at) %></td>
+        <td class='text-center'><%= format_time(meeting_student.checkout_at) %></td>
+      </tr>
+    <% end %>
+  </table>
 
 </div>
