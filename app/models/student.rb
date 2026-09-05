@@ -68,15 +68,15 @@ class Student < ApplicationRecord
   private
 
   def _ensure_user
-    return true if self.user_id.present? || self.user.present? == false
+    return if user_id.present? || user.blank?
 
-    existing_users = User.where(email: self.user.email)
-    does_user_exist = existing_users.present?
+    # Devise strips and downcases email on write, so match a returning guardian the same way.
+    existing_user = User.find_first_by_auth_conditions(email: user.email)
 
-    if does_user_exist
-      self.user = existing_users.first
+    if existing_user
+      self.user = existing_user
     else
-      self.user.password = SecureRandom.hex(8)
+      user.password = SecureRandom.hex(8)
     end
   end
 end
