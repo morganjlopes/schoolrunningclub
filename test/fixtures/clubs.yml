@@ -1,19 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  ahoy_visit: one
-  name: MyString
+  name: Kainalu Running Club
   description: MyText
   rules: MyText
-  default_lap_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  default_lap_distance_in_meters: 300
+  slug: kainalu-running-club
 
 two:
-  ahoy_visit: two
-  name: MyString
+  name: Aikahi Running Club
   description: MyText
   rules: MyText
-  default_lap_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  default_lap_distance_in_meters: 300
+  slug: aikahi-running-club
