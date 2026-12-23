@@ -74,6 +74,7 @@ GEM
       safely_block (>= 0.4)
     base64 (0.2.0)
     bcrypt (3.1.20)
+    bigdecimal (4.1.4)
     bindex (0.8.1)
     bootsnap (1.18.4)
       msgpack (~> 1.2)
@@ -230,6 +231,13 @@ GEM
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
+    sentry-rails (7.3.0)
+      railties (>= 5.2.0)
+      sentry-ruby (~> 7.3.0)
+    sentry-ruby (7.3.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      logger
     simple_form (5.3.1)
       actionpack (>= 5.2)
       activemodel (>= 5.2)
@@ -270,6 +278,7 @@ GEM
 
 PLATFORMS
   arm64-darwin-21
+  arm64-darwin-23
   x86_64-linux
 
 DEPENDENCIES
@@ -292,6 +301,8 @@ DEPENDENCIES
   redis (~> 4.0)
   sassc-rails
   selenium-webdriver
+  sentry-rails
+  sentry-ruby
   simple_form
   sprockets-rails
   stimulus-rails
