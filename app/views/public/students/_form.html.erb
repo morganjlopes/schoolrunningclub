@@ -78,7 +78,7 @@
       </fieldset>
 
       <% if @sibling.present? %>
-        <%= f.hidden_field :user_id, value: @sibling.user_id %>
+        <%= hidden_field_tag :sibling_id, @sibling.to_param %>
         <p class='bg-light p-4 rounded rounded-3'>The parent/guardian will be the same as <%= @sibling.first_name %>. If you'd like to add a seperate parent/guardian, <%= link_to 'click here', new_club_student_path(@club) %>.</p>
       <% else %>
         <fieldset class='field'>

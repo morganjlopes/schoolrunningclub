@@ -1,23 +1,19 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  ahoy_visit: one
   user: one
   club: one
-  first_name: MyString
-  last_name: MyString
-  grade: MyString
-  total_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  first_name: Ada
+  last_name: Lovelace
+  grade: 3rd
+  tshirt_size: Youth Medium
+  slug: ada-lovelace-3rd
 
 two:
-  ahoy_visit: two
   user: two
   club: two
-  first_name: MyString
-  last_name: MyString
-  grade: MyString
-  total_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  first_name: Grace
+  last_name: Hopper
+  grade: 5th
+  tshirt_size: Youth Large
+  slug: grace-hopper-5th

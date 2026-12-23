@@ -11,3 +11,11 @@ class ActiveSupport::TestCase
 
   # Add more helper methods to be used by all tests here...
 end
+
+class ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  def create_user(email:, is_admin: false)
+    User.create!(email: email, password: "made up password", first_name: "Test", last_name: "Person", is_admin: is_admin)
+  end
+end
