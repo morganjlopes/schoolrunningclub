@@ -17,6 +17,10 @@ class MeetingStudent < ApplicationRecord
     checkin_at.present? && checkout_at.present?
   end
 
+  def club
+    meeting.club
+  end
+
   private
 
   def _ensure_distance_in_meters

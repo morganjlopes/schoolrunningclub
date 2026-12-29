@@ -1,0 +1,85 @@
+<div class='card'>
+  <div class='card-body'>
+      <%= @guardian.first_name.strip.capitalize %>,
+
+      <% if @meeting_student.checkin_at.present? && @meeting_student.laps_count.present? %>
+        <p>
+          <%= @student.first_name %> was at Running Club today! They ran <%= pluralize(@meeting_student.laps_count, 'lap') %> for a total of <%= convert_meters_to_miles(@meeting_student.distance_in_meters) %> miles.
+        </p>
+
+        <p>
+          Here is how they're stacking up for the semester:
+        </p>
+
+        <table style='width: 100%;'>
+          <thead>
+            <tr>
+              <th style='text-align: left;'>Date</th>
+              <th style='text-align: center;'>Laps</th>
+              <th style='text-align: center;'>Distance</th>
+            </tr>
+          </thead>
+          <% @student.meeting_students.where('laps_count > ?', 0).each do |meeting_student| %>
+            <tr>
+              <td style='text-align: left;'><%= format_date(meeting_student.meeting.start_at) %></td>
+              <td style='text-align: center;'><%= meeting_student.laps_count %></td>
+              <td style='text-align: center;'><%= convert_meters_to_miles(meeting_student.distance_in_meters) %></td>
+            </tr>
+          <% end %>
+        </table>
+
+        <p>
+          You are getting this Rundown for two reasons:
+        </p>
+
+        <ol>
+          <li>To confirm their attendance</li>
+          <li>To provide the opportunity to encourage them</li>
+        </ol>
+
+        <p>
+          Keep in mind, the goal isn't to win.
+          We want each student to find their own reason for participating, according to their own abilities.
+          For some, that means racking up laps but for others, it might mean just showing up and walking with friends.
+        </p>
+
+        <p>
+          Each has it's place in a healthy lifestyle.
+        </p>
+
+        <p>
+          If you're interested, here are some stats from the group...
+        </p>
+      <% else %>
+        <p>
+          We don't have a Rundown for <%= @student.first_name %> today. 
+        </p>
+
+        <p>
+          Our records indicate they either weren't at Running Club or they didn't run any laps. If you're interested in some healthy motivation, today's numbers from the group might interest them.
+        </p>
+      <% end %>
+
+      <p>
+        As a group, we had <%= pluralize(@meeting.students.count, 'student') %> who ran <%= pluralize(@meeting.total_laps_count, 'lap') %>.
+      </p>
+
+      <p>
+        That's roughly <%= pluralize(@meeting.total_distance_in_miles.round(0), 'mile') %>!
+      </p>
+
+      <p>
+        PS. I'd like to extend a special thank you to our volunteers who help make Running Club possible. We wouldn't exist without the parents who make it possible.
+      </p>
+
+      <p>
+        Thanks for your support!
+      </p>
+
+      <p>
+        Godspeed,<br>
+        Morgan Lopes
+      </p>
+    </div>
+  </div>
+</div>

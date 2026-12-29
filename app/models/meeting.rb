@@ -44,6 +44,16 @@ class Meeting < ApplicationRecord
     total_distance_in_meters / 1609.344
   end
 
+  def mark_as_complete!
+    return if completed_at.present?
+    
+    update(completed_at: Time.zone.now)
+
+    meeting_students.each do |meeting_student|
+      UserMailer.meeting_confirmation(meeting_student).deliver_now
+    end
+  end
+
   private
 
   def _unique_date

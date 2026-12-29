@@ -31,3 +31,11 @@
 
 en:
   hello: "Hello world"
+
+  activerecord:
+    attributes:
+      student/user:
+        first_name: "Parent/guardian first name"
+        last_name: "Parent/guardian last name"
+        email: "Parent/guardian email"
+        phone: "Parent/guardian phone"

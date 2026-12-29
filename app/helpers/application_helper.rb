@@ -13,6 +13,12 @@ module ApplicationHelper
     youth_tshirt_size_options + adult_tshirt_size_options
   end
 
+  def convert_meters_to_miles(meters)
+    return 0 if meters.blank?
+    
+    (meters / 1609.344).round(2)
+  end
+
   def format_currency(amount, precision = 2)
     number_to_currency(amount, precision: precision)
   end

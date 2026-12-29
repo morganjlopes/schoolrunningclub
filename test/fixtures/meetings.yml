@@ -2,14 +2,12 @@
 
 one:
   club: one
-  date: 2024-08-29
-  lap_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  start_at: 2024-08-29 13:00:00
+  lap_distance_in_meters: 300
+  slug: 2024-08-29-one
 
 two:
   club: two
-  date: 2024-08-29
-  lap_distance_in_meters: 1
-  slug: MyString
-  uuid: 
+  start_at: 2024-08-29 13:00:00
+  lap_distance_in_meters: 300
+  slug: 2024-08-29-two
