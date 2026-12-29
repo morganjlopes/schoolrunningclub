@@ -1,24 +1,26 @@
 class Public::StudentsController < ApplicationController
   before_action :set_club
-  before_action :set_student, only: %i[ confirmation ]
+  before_action :set_sibling, only: %i[ new create ]
 
   def new
-    if params[:sibling_id].present?
-      @sibling = @club.students.friendly.find(params[:sibling_id])
-    end
     @student = @club.students.new
     @student.build_user()
   end
 
   def confirmation
-    @student = @club.students.friendly.find(params[:id])
+    @student = registered_student(params[:id])
+
+    redirect_to club_url(@club), alert: "That page is only available right after signing up, in the same browser." if @student.nil?
   end
 
   def create
     @student = @club.students.new(student_params)
+    @student.user = @sibling.user if @sibling
 
     respond_to do |format|
       if @student.save
+        remember_registration(@student)
+
         format.html { redirect_to confirmation_club_student_url(@student.club, @student), notice: "Student was successfully created." }
         format.json { render :show, status: :created, location: @student }
       else
@@ -29,12 +31,22 @@ class Public::StudentsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_student
-      @student = Student.friendly.find(params[:id])
+    def set_sibling
+      @sibling = registered_student(params[:sibling_id]) if params[:sibling_id].present?
     end
 
-    # Only allow a list of trusted parameters through.
+    # Only the browser that registered a student may see their details.
+    def registered_student(slug)
+      @club.students.where(id: session[:registered_student_ids]).friendly.find(slug)
+    rescue ActiveRecord::RecordNotFound
+      nil
+    end
+
+    def remember_registration(student)
+      session[:registered_student_ids] = [*session[:registered_student_ids], student.id].last(20)
+    end
+
+    # The guardian comes from the form or a remembered sibling, never from an id in the request.
     def student_params
       params.require(:student).permit(
         :first_name,
@@ -48,9 +60,7 @@ class Public::StudentsController < ApplicationController
         :guardian_phone,
         :guardian_email,
         :guardian_tshirt_size,
-        :user_id,
         user_attributes: [
-          :id, 
           :first_name,
           :last_name,
           :email,
