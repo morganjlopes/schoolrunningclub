@@ -14,6 +14,10 @@ Rails.application.routes.draw do
     get 'pages/contact'
   end
 
+  authenticate :user, ->(user) { user.is_admin? } do
+    mount FieldTest::Engine, at: "/organizers/field_test"
+  end
+
   namespace :organizers do
     resources :clubs do
       resources :meetings

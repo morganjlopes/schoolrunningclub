@@ -12,4 +12,11 @@ class ApplicationController < ActionController::Base
   def _track_action
     ahoy.track "Ran action", request.path_parameters
   end
+
+  private
+
+  # A visitor's variant moves to their account at sign-in; both ids join to ahoy_visits.
+  def field_test_participant
+    [ahoy.user, ahoy.visitor_token]
+  end
 end

@@ -16,6 +16,7 @@ gem 'simple_form'
 gem 'friendly_id', '~> 5.4.0'
 gem 'paper_trail'
 gem "ahoy_matey"
+gem "field_test"
 gem 'pagy', '~> 6.0'
 gem "sassc-rails"
 gem 'flatpickr'
